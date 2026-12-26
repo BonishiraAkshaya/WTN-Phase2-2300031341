@@ -1,0 +1,43 @@
+.header {
+  background-color: #1e3a8a;
+  color: white;
+  text-align: center;
+  padding: 25px;
+}
+
+.header h1 {
+  margin: 0;
+}
+
+.container {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 25px;
+  padding: 40px;
+}
+
+.card {
+  background: white;
+  padding: 30px;
+  width: 320px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px #00000020;
+}
+
+.card h2 {
+  color: #1e3a8a;
+  border-bottom: 2px solid #2563eb;
+  padding-bottom: 10px;
+}
+
+.card p {
+  font-size: 17px;
+  color: #374151;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #64748b;
+}
