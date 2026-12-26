@@ -1,0 +1,26 @@
+.student-card {
+  max-width: 650px;
+  margin: 60px auto;
+  padding: 35px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px #00000020;
+  text-align: center;
+}
+
+h1 {
+  color: #1e3a8a;
+}
+
+h2 {
+  color: #2563eb;
+}
+
+p {
+  font-size: 18px;
+  color: #374151;
+}
+
+h3 {
+  color: green;
+}
