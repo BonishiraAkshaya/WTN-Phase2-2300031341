@@ -1,0 +1,68 @@
+<div class="container">
+
+    <h1>Student Management System</h1>
+    <p class="subtitle">Angular Directives and Pipes</p>
+
+    <label>Filter by Department:</label>
+
+    <select [(ngModel)]="selectedDepartment">
+        <option value="All">All Departments</option>
+        <option value="CSE">CSE</option>
+        <option value="ECE">ECE</option>
+        <option value="IT">IT</option>
+    </select>
+
+    <!-- Switch control flow -->
+    <div class="department-info">
+        @switch (selectedDepartment) {
+            @case ('CSE') {
+                <p>Computer Science and Engineering</p>
+            }
+            @case ('ECE') {
+                <p>Electronics and Communication Engineering</p>
+            }
+            @case ('IT') {
+                <p>Information Technology</p>
+            }
+            @default {
+                <p>Showing all departments</p>
+            }
+        }
+    </div>
+
+    <p>Total Students: {{ filteredStudents.length }}</p>
+
+    <!-- For loop -->
+    @for (student of filteredStudents; track student.id) {
+
+        <div class="student-card"
+             [ngClass]="student.marks >= 40 ? 'pass-card' : 'fail-card'">
+
+            <h2>{{ student.name | uppercase }}</h2>
+
+            <p>Student ID: {{ student.id }}</p>
+            <p>Department: {{ student.department }}</p>
+            <p>Email: {{ student.email | lowercase }}</p>
+            <p>Joining Date: {{ student.joiningDate | date:'dd MMM yyyy' }}</p>
+            <p>Course Fee: {{ student.fee | currency:'INR' }}</p>
+
+            <p [ngStyle]="{
+                color: student.marks >= 40 ? 'green' : 'red'
+            }">
+                Marks: {{ student.marks | number:'1.2-2' }}
+            </p>
+
+            <!-- If condition -->
+            @if (student.marks >= 40) {
+                <p class="pass">Result: Pass</p>
+            } @else {
+                <p class="fail">Result: Fail</p>
+            }
+
+        </div>
+
+    } @empty {
+        <p>No students found.</p>
+    }
+
+</div>
