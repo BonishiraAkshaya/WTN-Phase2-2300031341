@@ -1,0 +1,48 @@
+<div class="container">
+
+    <h1>Student Profile</h1>
+    <p class="subtitle">Angular Data Binding</p>
+
+    <!-- Interpolation -->
+    <div class="profile">
+        <h2>Student Details</h2>
+
+        <p>Student ID: {{ studentId }}</p>
+        <p>Student Name: {{ studentName }}</p>
+        <p>Department: {{ department }}</p>
+        <p>Marks: {{ marks }}</p>
+    </div>
+
+    <div class="form">
+        <h2>Edit Student Details</h2>
+
+        <!-- Property and Two-way Binding -->
+        <label>Student Name</label>
+        <input type="text"
+               [(ngModel)]="studentName"
+               [disabled]="isDisabled">
+
+        <label>Department</label>
+        <input type="text"
+               [(ngModel)]="department"
+               [disabled]="isDisabled">
+
+        <label>Marks</label>
+        <input type="number"
+               [(ngModel)]="marks"
+               [disabled]="isDisabled">
+
+        <!-- Event Binding -->
+        <div class="buttons">
+            <button (click)="enableEditing()">Edit</button>
+
+            <button (click)="saveDetails()"
+                    [disabled]="isDisabled">Save</button>
+
+            <button (click)="resetDetails()">Reset</button>
+        </div>
+
+        <p class="message">{{ message }}</p>
+    </div>
+
+</div>
