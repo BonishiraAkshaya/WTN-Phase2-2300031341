@@ -1,0 +1,26 @@
+<div class="container">
+
+    <h1>Student Management System</h1>
+
+    <p>Angular Component Communication</p>
+
+    @if (selectedStudent) {
+        <div class="selected-student">
+            Selected Student: {{ selectedStudent }}
+        </div>
+    }
+
+    <div class="student-grid">
+
+        @for (student of students; track student.id) {
+
+            <app-student-card
+                [student]="student"
+                (studentSelected)="onStudentSelected($event)">
+            </app-student-card>
+
+        }
+
+    </div>
+
+</div>

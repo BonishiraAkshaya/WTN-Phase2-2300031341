@@ -1,0 +1,30 @@
+.student-card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    border-left: 5px solid #2563eb;
+    box-shadow: 0 2px 8px #dddddd;
+}
+
+h2 {
+    color: #1e3a5f;
+    margin-top: 0;
+}
+
+p {
+    color: #444;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
