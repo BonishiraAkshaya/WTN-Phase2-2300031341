@@ -1,0 +1,82 @@
+<div class="form-container">
+
+    <h1>Reactive Form</h1>
+    <p>Student Registration using FormGroup and Validators</p>
+
+    <form [formGroup]="studentForm"
+          (ngSubmit)="onSubmit()">
+
+        <label>Student Name</label>
+
+        <input type="text"
+               formControlName="studentName"
+               placeholder="Enter student name">
+
+        @if (studentForm.controls.studentName.invalid &&
+             studentForm.controls.studentName.touched) {
+            <small>Name must contain at least 3 characters.</small>
+        }
+
+        <label>Department</label>
+
+        <select formControlName="department">
+            <option value="">Select Department</option>
+            <option value="CSE">CSE</option>
+            <option value="ECE">ECE</option>
+            <option value="IT">IT</option>
+            <option value="EEE">EEE</option>
+        </select>
+
+        @if (studentForm.controls.department.invalid &&
+             studentForm.controls.department.touched) {
+            <small>Please select a department.</small>
+        }
+
+        <label>Email</label>
+
+        <input type="email"
+               formControlName="email"
+               placeholder="Enter email address">
+
+        @if (studentForm.controls.email.invalid &&
+             studentForm.controls.email.touched) {
+            <small>Enter a valid email address.</small>
+        }
+
+        <label>Mobile Number</label>
+
+        <input type="tel"
+               formControlName="mobile"
+               placeholder="Enter 10-digit mobile number">
+
+        @if (studentForm.controls.mobile.invalid &&
+             studentForm.controls.mobile.touched) {
+            <small>Enter a valid 10-digit Indian mobile number.</small>
+        }
+
+        <label>Marks</label>
+
+        <input type="number"
+               formControlName="marks">
+
+        @if (studentForm.controls.marks.invalid &&
+             studentForm.controls.marks.touched) {
+            <small>Marks must be between 0 and 100.</small>
+        }
+
+        <button type="submit"
+                [disabled]="studentForm.invalid || saving">
+            {{ saving ? 'Registering...' : 'Register Student' }}
+        </button>
+
+        @if (message) {
+            <p class="success">{{ message }}</p>
+        }
+
+        @if (error) {
+            <p class="error">{{ error }}</p>
+        }
+
+    </form>
+
+</div>

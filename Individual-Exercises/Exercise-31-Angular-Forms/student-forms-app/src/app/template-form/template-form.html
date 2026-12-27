@@ -1,0 +1,92 @@
+<div class="form-container">
+
+    <h1>Template-Driven Form</h1>
+    <p>Student Registration with Form Validation</p>
+
+    <form #studentForm="ngForm"
+          (ngSubmit)="onSubmit(studentForm)">
+
+        <label>Student Name</label>
+
+        <input type="text"
+               name="studentName"
+               [(ngModel)]="student.studentName"
+               #studentName="ngModel"
+               required minlength="3"
+               placeholder="Enter student name">
+
+        @if (studentName.invalid && studentName.touched) {
+            <small>Name must contain at least 3 characters.</small>
+        }
+
+        <label>Department</label>
+
+        <select name="department"
+                [(ngModel)]="student.department"
+                #department="ngModel"
+                required>
+            <option value="">Select Department</option>
+            <option value="CSE">CSE</option>
+            <option value="ECE">ECE</option>
+            <option value="IT">IT</option>
+            <option value="EEE">EEE</option>
+        </select>
+
+        @if (department.invalid && department.touched) {
+            <small>Please select a department.</small>
+        }
+
+        <label>Email</label>
+
+        <input type="email"
+               name="email"
+               [(ngModel)]="student.email"
+               #email="ngModel"
+               required email
+               placeholder="Enter email address">
+
+        @if (email.invalid && email.touched) {
+            <small>Enter a valid email address.</small>
+        }
+
+        <label>Mobile Number</label>
+
+        <input type="tel"
+               name="mobile"
+               [(ngModel)]="student.mobile"
+               #mobile="ngModel"
+               required pattern="[6-9][0-9]{9}"
+               placeholder="Enter 10-digit mobile number">
+
+        @if (mobile.invalid && mobile.touched) {
+            <small>Enter a valid 10-digit Indian mobile number.</small>
+        }
+
+        <label>Marks</label>
+
+        <input type="number"
+               name="marks"
+               [(ngModel)]="student.marks"
+               #marks="ngModel"
+               required min="0" max="100">
+
+        @if (marks.invalid && marks.touched) {
+            <small>Marks must be between 0 and 100.</small>
+        }
+
+        <button type="submit"
+                [disabled]="studentForm.invalid || saving">
+            {{ saving ? 'Registering...' : 'Register Student' }}
+        </button>
+
+        @if (message) {
+            <p class="success">{{ message }}</p>
+        }
+
+        @if (error) {
+            <p class="error">{{ error }}</p>
+        }
+
+    </form>
+
+</div>
