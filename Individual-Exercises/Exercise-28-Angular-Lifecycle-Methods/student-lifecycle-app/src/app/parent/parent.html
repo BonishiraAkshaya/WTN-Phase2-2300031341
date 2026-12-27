@@ -1,0 +1,27 @@
+<div class="container">
+
+    <h1>Angular Lifecycle Methods</h1>
+
+    <p>Student Management System</p>
+
+    <div class="buttons">
+
+        <button (click)="changeStudent()">
+            Change Student
+        </button>
+
+        <button (click)="toggleStudent()">
+            {{ showStudent ? 'Destroy Component' : 'Create Component' }}
+        </button>
+
+    </div>
+
+    @if (showStudent) {
+        <app-student [studentName]="studentName">
+            <p>Content received from parent component.</p>
+        </app-student>
+    } @else {
+        <p>Student component has been destroyed.</p>
+    }
+
+</div>

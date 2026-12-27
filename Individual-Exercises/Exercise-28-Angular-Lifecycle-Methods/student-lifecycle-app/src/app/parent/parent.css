@@ -1,0 +1,35 @@
+.container {
+    max-width: 800px;
+    margin: 30px auto;
+    padding: 25px;
+}
+
+h1 {
+    text-align: center;
+    color: #1e3a5f;
+}
+
+.container > p {
+    text-align: center;
+    color: #666;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+button {
+    padding: 12px 20px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1d4ed8;
+}

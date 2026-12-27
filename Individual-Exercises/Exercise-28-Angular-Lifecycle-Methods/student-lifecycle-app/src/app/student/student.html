@@ -1,0 +1,15 @@
+<div class="student-container">
+
+    <h2>Student Component</h2>
+
+    <p>Selected Student: {{ studentName }}</p>
+
+    <ng-content></ng-content>
+
+    <h3>Student Records</h3>
+
+    @for (student of students; track student) {
+        <p class="student-record">{{ student }}</p>
+    }
+
+</div>
