@@ -11,7 +11,10 @@ import com.wtn.student.repository.StudentRepository;
 
 @RestController
 @RequestMapping("/students")
-@CrossOrigin(origins = "http://localhost:5173")
+@CrossOrigin(origins = {
+    "http://localhost:5173",
+    "http://localhost:4206"
+})
 public class StudentController {
 
     private final StudentRepository studentRepository;

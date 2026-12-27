@@ -1,0 +1,67 @@
+<div class="container">
+
+    <h1>Student Records</h1>
+
+    <a routerLink="/add-student" class="add-btn">
+        Add New Student
+    </a>
+
+    @if (loading) {
+        <p>Loading student records...</p>
+    }
+
+    @if (error) {
+        <p class="error">{{ error }}</p>
+        <button (click)="loadStudents()">Retry</button>
+    }
+
+    @if (message) {
+        <p class="success">{{ message }}</p>
+    }
+
+    @if (!loading && !error) {
+
+        <p>Total Students: {{ students.length }}</p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Department</th>
+                    <th>Email</th>
+                    <th>Marks</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @for (student of students; track student.studentId) {
+                    <tr>
+                        <td>{{ student.studentId }}</td>
+                        <td>{{ student.studentName }}</td>
+                        <td>{{ student.department }}</td>
+                        <td>{{ student.email }}</td>
+                        <td>{{ student.marks }}</td>
+                        <td>
+                            <a class="view-btn"
+                               [routerLink]="['/students', student.studentId]">
+                                View
+                            </a>
+
+                            <button class="delete-btn"
+                                    (click)="deleteStudent(student.studentId!)">
+                                Delete
+                            </button>
+                        </td>
+                    </tr>
+                } @empty {
+                    <tr>
+                        <td colspan="6">No students found.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+
+</div>

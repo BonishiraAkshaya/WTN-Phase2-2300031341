@@ -1,0 +1,59 @@
+<div class="container">
+
+    <h1>Add New Student</h1>
+
+    <form #studentForm="ngForm"
+          (ngSubmit)="saveStudent()">
+
+        <label>Student Name</label>
+        <input type="text"
+               name="studentName"
+               [(ngModel)]="student.studentName"
+               placeholder="Enter student name"
+               required>
+
+        <label>Department</label>
+        <select name="department"
+                [(ngModel)]="student.department"
+                required>
+            <option value="">Select Department</option>
+            <option value="CSE">CSE</option>
+            <option value="ECE">ECE</option>
+            <option value="IT">IT</option>
+            <option value="EEE">EEE</option>
+        </select>
+
+        <label>Email</label>
+        <input type="email"
+               name="email"
+               [(ngModel)]="student.email"
+               placeholder="Enter email address"
+               required email>
+
+        <label>Marks</label>
+        <input type="number"
+               name="marks"
+               [(ngModel)]="student.marks"
+               min="0" max="100"
+               required>
+
+        @if (error) {
+            <p class="error">{{ error }}</p>
+        }
+
+        <div class="buttons">
+
+            <button type="submit"
+                    [disabled]="studentForm.invalid || saving">
+                {{ saving ? 'Saving...' : 'Save Student' }}
+            </button>
+
+            <a routerLink="/students" class="cancel-btn">
+                Cancel
+            </a>
+
+        </div>
+
+    </form>
+
+</div>

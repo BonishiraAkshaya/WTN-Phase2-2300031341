@@ -1,0 +1,88 @@
+<div class="container">
+
+    <h1>Student Details</h1>
+
+    @if (loading) {
+        <p>Loading student details...</p>
+    }
+
+    @if (error) {
+        <p class="error">{{ error }}</p>
+    }
+
+    @if (message) {
+        <p class="success">{{ message }}</p>
+    }
+
+    @if (student && !loading) {
+
+        <form #studentForm="ngForm"
+              (ngSubmit)="updateStudent()">
+
+            <label>Student ID</label>
+            <input [value]="student.studentId" disabled>
+
+            <label>Student Name</label>
+            <input type="text"
+                   name="studentName"
+                   [(ngModel)]="student.studentName"
+                   [disabled]="!isEditing"
+                   required>
+
+            <label>Department</label>
+            <select name="department"
+                    [(ngModel)]="student.department"
+                    [disabled]="!isEditing"
+                    required>
+                <option value="CSE">CSE</option>
+                <option value="ECE">ECE</option>
+                <option value="IT">IT</option>
+                <option value="EEE">EEE</option>
+            </select>
+
+            <label>Email</label>
+            <input type="email"
+                   name="email"
+                   [(ngModel)]="student.email"
+                   [disabled]="!isEditing"
+                   required email>
+
+            <label>Marks</label>
+            <input type="number"
+                   name="marks"
+                   [(ngModel)]="student.marks"
+                   [disabled]="!isEditing"
+                   min="0" max="100" required>
+
+            <div class="buttons">
+
+                @if (!isEditing) {
+                    <button type="button"
+                            (click)="editStudent()">
+                        Edit Student
+                    </button>
+                } @else {
+                    <button type="submit"
+                            [disabled]="studentForm.invalid || saving">
+                        {{ saving ? 'Saving...' : 'Update Student' }}
+                    </button>
+
+                    <button type="button"
+                            class="back-btn"
+                            [disabled]="saving"
+                            (click)="cancelEdit()">
+                        Cancel
+                    </button>
+                }
+
+                <a routerLink="/students" class="back-btn">
+                    Back to Students
+                </a>
+
+            </div>
+
+        </form>
+
+    }
+
+</div>
