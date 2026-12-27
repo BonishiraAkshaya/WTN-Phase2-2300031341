@@ -1,0 +1,99 @@
+<div class="container">
+
+    <h1>Student Management System</h1>
+    <p class="subtitle">Angular Services and Dependency Injection</p>
+
+    <div class="form-container">
+
+        <h2>{{ isEditing ? 'Update Student' : 'Add Student' }}</h2>
+
+        <form (ngSubmit)="saveStudent()">
+
+            <label>Student ID</label>
+            <input type="number" name="id"
+                   [(ngModel)]="student.id"
+                   [disabled]="isEditing"
+                   min="1" required>
+
+            <label>Student Name</label>
+            <input type="text" name="name"
+                   [(ngModel)]="student.name"
+                   placeholder="Enter student name" required>
+
+            <label>Department</label>
+            <select name="department"
+                    [(ngModel)]="student.department" required>
+                <option value="">Select Department</option>
+                <option value="CSE">CSE</option>
+                <option value="ECE">ECE</option>
+                <option value="IT">IT</option>
+                <option value="EEE">EEE</option>
+            </select>
+
+            <label>Marks</label>
+            <input type="number" name="marks"
+                   [(ngModel)]="student.marks"
+                   min="0" max="100" required>
+
+            <div class="buttons">
+                <button type="submit" class="save-btn">
+                    {{ isEditing ? 'Update Student' : 'Add Student' }}
+                </button>
+
+                <button type="button" class="reset-btn"
+                        (click)="resetForm()">
+                    Reset
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+    @if (message) {
+        <div class="message">{{ message }}</div>
+    }
+
+    <h2>Student Records</h2>
+
+    <p>Total Students: {{ students.length }}</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Department</th>
+                <th>Marks</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @for (s of students; track s.id) {
+                <tr>
+                    <td>{{ s.id }}</td>
+                    <td>{{ s.name }}</td>
+                    <td>{{ s.department }}</td>
+                    <td>{{ s.marks }}</td>
+                    <td>
+                        <button class="edit-btn"
+                                (click)="editStudent(s)">
+                            Edit
+                        </button>
+
+                        <button class="delete-btn"
+                                (click)="deleteStudent(s.id)">
+                            Delete
+                        </button>
+                    </td>
+                </tr>
+            } @empty {
+                <tr>
+                    <td colspan="5">No students found.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+</div>
