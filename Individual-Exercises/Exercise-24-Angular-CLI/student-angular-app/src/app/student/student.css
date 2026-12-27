@@ -1,0 +1,8 @@
+.student {
+    background-color: white;
+    padding: 25px;
+    margin: 20px auto;
+    max-width: 500px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px #cccccc;
+}
