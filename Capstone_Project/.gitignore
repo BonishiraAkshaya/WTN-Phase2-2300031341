@@ -1,0 +1,58 @@
+# Java / Maven
+target/
+Backend/**/target/
+*.class
+*.jar
+*.war
+*.ear
+*.log
+hs_err_pid*
+
+# Node / Angular
+Frontend/node_modules/
+Frontend/dist/
+Frontend/.angular/
+Frontend/.angular/cache/
+Frontend/npm-debug.log*
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+frontend/.angular/cache/
+
+# Python / Local Virtual Environments & Caches
+.venv/
+**/.venv/
+**/__pycache__/
+**/*.pyc
+.pytest_cache/
+**/.pytest_cache/
+
+# Runtime Logs, Uploads & Temporary Files
+logs/
+**/logs/
+uploads/
+**/uploads/
+Backend/uploads/
+Backend/services/product-service/uploads/
+*.tmp
+*.bak
+*.swp
+*.pid
+*.zip
+
+# Secrets & Environment
+.env
+.env.local
+*.env
+!.env.example
+!Backend/.env.example
+
+# IDE / OS
+.idea/
+.vscode/
+*.iml
+.classpath
+.project
+.settings/
+Thumbs.db
+.DS_Store

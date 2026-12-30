@@ -1,0 +1,103 @@
+@use '@angular/material' as mat;
+
+html {
+  @include mat.theme((
+    color: (
+      primary: mat.$green-palette,
+      tertiary: mat.$orange-palette,
+      theme-type: light,
+    ),
+    typography: (
+      plain-family: var(--font-sans),
+      brand-family: var(--font-display),
+      bold-weight: 700,
+      medium-weight: 600,
+      regular-weight: 400,
+    ),
+    density: 0,
+  ));
+}
+
+/* Override Material M3 system tokens with exact AgriConnect AI brand palette */
+:root {
+  --mat-sys-primary: #34452c;
+  --mat-sys-on-primary: #ffffff;
+  --mat-sys-primary-container: #e9ede6;
+  --mat-sys-on-primary-container: #253320;
+  --mat-sys-secondary: #5a6157;
+  --mat-sys-on-secondary: #ffffff;
+  --mat-sys-tertiary: #b85c38;
+  --mat-sys-on-tertiary: #ffffff;
+  --mat-sys-error: #b85c38;
+  --mat-sys-on-error: #ffffff;
+  --mat-sys-surface: #ffffff;
+  --mat-sys-surface-container-low: #f7f5ee;
+  --mat-sys-surface-container: #efece1;
+  --mat-sys-on-surface: #252a24;
+  --mat-sys-on-surface-variant: #5a6157;
+  --mat-sys-outline: #c4bea9;
+  --mat-sys-outline-variant: #dcd8ca;
+  --mat-sys-corner-small: 4px;
+  --mat-sys-corner-medium: 6px;
+  --mat-sys-corner-large: 8px;
+
+  --mdc-filled-button-container-shape: 4px;
+  --mdc-outlined-button-container-shape: 4px;
+  --mdc-outlined-text-field-container-shape: 4px;
+  --mdc-outlined-text-field-focus-outline-color: #34452c;
+  --mdc-outlined-text-field-hover-outline-color: #5a6157;
+  --mdc-outlined-text-field-outline-color: #c4bea9;
+  --mdc-dialog-container-shape: 6px;
+  --mat-table-background-color: #ffffff;
+  --mat-table-header-headline-font: var(--font-sans);
+  --mat-table-row-item-label-text-font: var(--font-sans);
+  --mat-table-row-item-outline-color: #dcd8ca;
+  --mat-snack-bar-container-color: #252a24;
+  --mat-snack-bar-supporting-text-color: #f7f5ee;
+  --mat-snack-bar-button-color: #d5a449;
+}
+
+.mat-mdc-button,
+.mat-mdc-unelevated-button,
+.mat-mdc-outlined-button,
+.mat-mdc-raised-button {
+  font-family: var(--font-sans) !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.01em !important;
+  border-radius: var(--radius-sm) !important;
+  box-shadow: none !important;
+}
+
+.mat-mdc-unelevated-button.mat-primary,
+.mat-mdc-raised-button.mat-primary {
+  background-color: var(--agri-olive) !important;
+  color: #ffffff !important;
+}
+
+.mat-mdc-unelevated-button.mat-primary:hover:not(:disabled),
+.mat-mdc-raised-button.mat-primary:hover:not(:disabled) {
+  background-color: var(--agri-olive-dark) !important;
+}
+
+.mat-mdc-outlined-button {
+  border-color: var(--agri-border-strong) !important;
+  color: var(--agri-charcoal) !important;
+}
+
+.mat-mdc-form-field {
+  width: 100%;
+  font-family: var(--font-sans);
+}
+
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal;
+  font-style: normal;
+  font-size: 20px;
+  line-height: 1;
+  display: inline-block;
+  white-space: nowrap;
+  direction: ltr;
+  -webkit-font-smoothing: antialiased;
+  vertical-align: middle;
+}

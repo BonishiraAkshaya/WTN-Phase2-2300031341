@@ -1,0 +1,51 @@
+:root {
+  /* Core AgriConnect AI Palette */
+  --agri-olive: #34452c;
+  --agri-olive-dark: #253320;
+  --agri-olive-soft: #e9ede6;
+  --agri-ivory: #f7f5ee;
+  --agri-ivory-deep: #efece1;
+  --agri-surface: #ffffff;
+  --agri-gold: #d5a449;
+  --agri-gold-soft: #f7ecd6;
+  --agri-terracotta: #b85c38;
+  --agri-terracotta-dark: #974728;
+  --agri-terracotta-soft: #f6e7e0;
+  --agri-charcoal: #252a24;
+  --agri-muted: #5a6157;
+  --agri-border: #dcd8ca;
+  --agri-border-strong: #c4bea9;
+
+  /* Status Semantics (derived strictly from brand palette) */
+  --status-verified-bg: #e7efe3;
+  --status-verified-ink: #27401e;
+  --status-pending-bg: #f6ebd1;
+  --status-pending-ink: #5d420c;
+  --status-rejected-bg: #f6e4dd;
+  --status-rejected-ink: #7d361c;
+  --status-neutral-bg: #ece9de;
+  --status-neutral-ink: #474d44;
+
+  /* Typography */
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', Consolas, 'Courier New', monospace;
+
+  /* Spacing & Layout */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --container-max: 1240px;
+
+  /* Restrained Geometry & Elevation */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --shadow-subtle: 0 1px 2px rgba(37, 42, 36, 0.05);
+  --shadow-popover: 0 8px 24px rgba(37, 42, 36, 0.12);
+}
