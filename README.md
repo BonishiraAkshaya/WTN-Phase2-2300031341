@@ -173,6 +173,38 @@ flowchart LR
 
 ---
 
+## Application Demonstration
+
+Explore the AgriConnect application interface, customer marketplace, farmer operations and application navigation.
+
+<p align="center">
+  <a href="https://drive.google.com/file/d/1NsPOsz6FQMQnDXKPEHOdAxXDUj0hH5Lx/view?usp=sharing"><b>▶ Watch AgriConnect Demonstration Video</b></a>
+</p>
+
+### Application Preview
+
+#### Homepage
+
+<p align="center">
+  <img src="Capstone_Project/Documentation/images/01-homepage.webp" alt="AgriConnect Homepage" width="100%">
+</p>
+
+#### Customer Marketplace
+
+<p align="center">
+  <img src="Capstone_Project/Documentation/images/04-marketplace.webp" alt="Customer Marketplace" width="100%">
+</p>
+
+#### Farmer Sales Dashboard
+
+<p align="center">
+  <img src="Capstone_Project/Documentation/images/12-sales-dashboard.webp" alt="Farmer Sales Dashboard" width="100%">
+</p>
+
+[View All Application Screenshots](Capstone_Project/Documentation/images/)
+
+---
+
 ## 03. Technology Stack
 
 | Layer | Technologies |
@@ -241,12 +273,6 @@ Refer to the detailed setup instructions for database configuration, environment
 | Testing Report | Application testing documentation | [View Report](Capstone_Project/Documentation/Testing_Report.md) |
 | API Collection | Postman REST API collection | [View Collection](Capstone_Project/Documentation/AgriConnect.postman_collection.json) |
 | Requirements | Required software and tools | [View Requirements](Capstone_Project/requirements.txt) |
-
-### Project Demonstration
-
-The demonstration covers the customer, farmer and administrator modules, including product management, inventory, checkout, simulated payments, order tracking and sales dashboards.
-
-**Demonstration video:** To be added after recording.
 
 ---
 
