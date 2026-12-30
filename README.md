@@ -344,6 +344,22 @@ The repository includes 32 hands-on exercises covering backend development, Reac
 
 
 
+\## Project Demonstration
+
+
+
+The demonstration covers customer registration, product browsing,
+
+farmer product management, inventory, checkout, simulated payments,
+
+order tracking and sales dashboard.
+
+
+
+The demonstration video will be added here once recording is complete.
+
+
+
 \---
 
 
