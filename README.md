@@ -1,382 +1,297 @@
-<img src="Capstone\_Project/Documentation/images/banner.png" alt="AgriConnect Banner" width="100%">
-
-\# AgriConnect
-
-
-
-\### Agricultural Marketplace and Management System
-
-
-
-Connecting Farmers. Empowering Customers.
-
-
-
-\*\*Wipro TalentNext | Java Full Stack Development | Phase 2\*\*
-
-
-
-!\[Java](https://img.shields.io/badge/Java-21-52763D)
-
-!\[Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.5-52763D)
-
-!\[Angular](https://img.shields.io/badge/Angular-22-B85C38)
-
-!\[MySQL](https://img.shields.io/badge/MySQL-8.0-34452C)
-
-!\[Kafka](https://img.shields.io/badge/Apache%20Kafka-4.0-34452C)
-
-
-
-</div>
-
-
-
-\---
-
-
-
-\## About the Repository
-
-
-
-This repository contains the hands-on lab exercises and individual capstone project developed during the Wipro TalentNext Phase 2 Java Full Stack Development training program.
-
-
-
-The capstone project, AgriConnect, is an agricultural marketplace that connects farmers directly with customers through a secure, microservices-based web application.
-
-
-
-\## Repository Structure
-
-
-
-| Module | Description |
-
-|---|---|
-
-| \[Backend Exercises](Lab\_Practice\_Exercises/01\_Backend) | Exercises 01–13 |
-
-| \[React Exercises](Lab\_Practice\_Exercises/02\_React) | Exercises 14–22 |
-
-| \[Angular Exercises](Lab\_Practice\_Exercises/03\_Angular) | Exercises 23–32 |
-
-| \[Capstone Project](Capstone\_Project) | AgriConnect full-stack application |
-
-
-
-\## AgriConnect — Project Overview
-
-
-
-AgriConnect provides a digital platform where farmers can manage agricultural products, monitor inventory, process customer orders and track sales.
-
-
-
-Customers can explore agricultural products, compare prices, manage their cart, complete simulated payments and track their orders.
-
-
-
-Administrators manage users and farmer verification.
-
-
-
-\## Functional Modules
-
-
-
-| Customer | Farmer | Administrator |
-
-|---|---|---|
-
-| Registration and login | Farmer profile | User management |
-
-| Product browsing | Product management | Farmer verification |
-
-| Search and filters | Inventory management | Platform administration |
-
-| Shopping cart | Order management | Account management |
-
-| Checkout and payment | Sales dashboard | Role-based access |
-
-| Order tracking | Product availability | |
-
-
-
-\## System Architecture
-
-
-
-AgriConnect follows a microservices architecture with an Angular frontend, Spring Cloud API Gateway, Eureka service discovery, MySQL databases and Apache Kafka for asynchronous communication.
-
-
-
-```mermaid
-
-flowchart TD
-
-&#x20;   U\[Customer / Farmer / Admin]
-
-&#x20;   F\[Angular Frontend - 4200]
-
-&#x20;   G\[API Gateway - 8080]
-
-&#x20;   E\[Eureka Discovery - 8761]
-
-
-
-&#x20;   U --> F
-
-&#x20;   F --> G
-
-&#x20;   G -. Service Discovery .-> E
-
-
-
-&#x20;   subgraph Services\[Business Microservices]
-
-&#x20;       A\[Auth Service]
-
-&#x20;       US\[User Service]
-
-&#x20;       FA\[Farmer Service]
-
-&#x20;       P\[Product Service]
-
-&#x20;       I\[Inventory Service]
-
-&#x20;       O\[Order Service]
-
-&#x20;       PA\[Payment Service]
-
-&#x20;       N\[Notification Service]
-
-&#x20;   end
-
-
-
-&#x20;   G --> A
-
-&#x20;   G --> US
-
-&#x20;   G --> FA
-
-&#x20;   G --> P
-
-&#x20;   G --> I
-
-&#x20;   G --> O
-
-&#x20;   G --> PA
-
-&#x20;   G --> N
-
-
-
-&#x20;   Services --> DB\[(MySQL - 8 Schemas)]
-
-&#x20;   Services -. Event Communication .-> K\[Apache Kafka]
-
+<p align="center">
+  <img src="Capstone_Project/Documentation/images/banner.png" alt="AgriConnect" width="100%">
+</p>
+
+<h1 align="center">AgriConnect</h1>
+
+<p align="center">
+  Agricultural Marketplace and Management System
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Java-21-34452C?style=flat-square&logo=openjdk" alt="Java">
+  <img src="https://img.shields.io/badge/Spring_Boot-3.5-6DB33F?style=flat-square&logo=springboot&logoColor=white" alt="Spring Boot">
+  <img src="https://img.shields.io/badge/Angular-22-DD0031?style=flat-square&logo=angular" alt="Angular">
+  <img src="https://img.shields.io/badge/MySQL-8.0-4479A1?style=flat-square&logo=mysql&logoColor=white" alt="MySQL">
+  <img src="https://img.shields.io/badge/Apache_Kafka-4.0-231F20?style=flat-square&logo=apachekafka" alt="Kafka">
+</p>
+
+<p align="center">
+  <b>Wipro TalentNext | Java Full Stack Development | Phase 2</b>
+</p>
+
+---
+
+## Repository Overview
+
+This repository contains the 32 hands-on lab exercises and individual capstone project developed during the Wipro TalentNext Phase 2 training program.
+
+AgriConnect is a full-stack agricultural marketplace that connects farmers and customers through a secure, microservices-based platform.
+
+| [Capstone Project](Capstone_Project) | [Lab Exercises](Lab_Practice_Exercises) | [Setup Guide](Capstone_Project/Documentation/Setup_Guide.md) |
+| :---: | :---: | :---: |
+| Full Stack Application | 32 Hands-on Exercises | Installation and Execution |
+
+## Repository Structure
+
+```text
+WTN_Phase2_2300031341/
+│
+├── Lab_Practice_Exercises/
+│   ├── 01_Backend/
+│   ├── 02_React/
+│   └── 03_Angular/
+│
+├── Capstone_Project/
+│   ├── Backend/
+│   ├── Frontend/
+│   ├── Documentation/
+│   ├── requirements.txt
+│   └── README.md
+│
+└── README.md
 ```
 
+---
 
+## 01. Capstone Project
 
-\## Technology Stack
+### AgriConnect — From Farm to Marketplace
 
+Agricultural businesses often face difficulties in managing product availability, inventory, customer orders and sales through a single platform.
 
+AgriConnect addresses these challenges by providing a centralized marketplace where farmers can list their products and customers can purchase agricultural goods directly.
 
-| Layer | Technologies |
+### Functional Modules
 
+| Module | Functionality |
 |---|---|
+| Authentication | Registration, login and JWT-based security |
+| Farmer Management | Farmer profiles and verification |
+| Product Management | Product listing, editing and categories |
+| Marketplace | Product browsing, search and filters |
+| Inventory | Stock availability and inventory management |
+| Shopping Cart | Add, update and remove products |
+| Order Management | Checkout and order processing |
+| Payment | Simulated online payment |
+| Order Tracking | Order status and delivery updates |
+| Sales Dashboard | Farmer sales and revenue insights |
+| Notifications | Application and order notifications |
+| Administration | User management and farmer verification |
 
-| Frontend | Angular, Angular Material, TypeScript, SCSS |
+### User Roles
 
-| Backend | Java 21, Spring Boot, Spring Data JPA |
+| Customer | Farmer | Administrator |
+|---|---|---|
+| Browse products | Manage products | Manage users |
+| Search and filter | Update inventory | Verify farmers |
+| Manage shopping cart | Process orders | Manage accounts |
+| Complete payments | Track sales | Monitor platform |
+| Track orders | Manage farm profile | Control access |
 
-| Security | Spring Security, JWT, Role-Based Access Control |
+---
 
-| Database | MySQL, Hibernate |
+## 02. System Architecture
 
-| Microservices | Spring Cloud Gateway, Eureka |
+The application follows a distributed microservices architecture. The Angular frontend communicates with backend services through a centralized API Gateway.
 
-| Messaging | Apache Kafka |
+```mermaid
+flowchart TB
+    U["Customer / Farmer / Admin"]
+    F["Angular Frontend : 4200"]
+    G["API Gateway : 8080"]
+    E["Eureka Discovery : 8761"]
 
-| Fault Tolerance | Resilience4j |
+    U --> F
+    F --> G
+    G -. Discovery .-> E
 
-| API Documentation | Swagger, OpenAPI, Postman |
+    subgraph MS["Spring Boot Microservices"]
+        A["Auth : 8081"]
+        B["User : 8082"]
+        C["Farmer : 8083"]
+        D["Product : 8084"]
+        I["Inventory : 8085"]
+        O["Order : 8086"]
+        P["Payment : 8087"]
+        N["Notification : 8088"]
+    end
 
-| Testing | JUnit, Mockito |
+    G --> A
+    G --> B
+    G --> C
+    G --> D
+    G --> I
+    G --> O
+    G --> P
+    G --> N
 
-| Build Tools | Maven, npm |
+    MS -. Registration .-> E
+    MS --> DB[("MySQL - 8 Schemas")]
+    MS <-->|Events| K["Apache Kafka : 9092"]
 
-| Version Control | Git, GitHub |
+    classDef frontend fill:#34452C,color:#FFFFFF,stroke:#34452C
+    classDef service fill:#F4F0E5,color:#34452C,stroke:#829078
+    classDef infra fill:#D5A449,color:#252A24,stroke:#B58B43
 
+    class U,F,G frontend
+    class A,B,C,D,I,O,P,N service
+    class E,DB,K infra
+```
 
+### Order Processing Workflow
 
-\## Microservices
+```mermaid
+flowchart LR
+    A[Browse Products] --> B[Shopping Cart]
+    B --> C[Checkout]
+    C --> D[Stock Reservation]
+    D --> E[Simulated Payment]
+    E --> F[Order Confirmation]
+    F --> G[Farmer Processing]
+    G --> H[Delivery]
+    H --> I[Sales Dashboard]
 
+    classDef process fill:#E8EEDF,color:#34452C,stroke:#829078
+    class A,B,C,D,E,F,G,H,I process
+```
 
+### Microservices and Responsibilities
 
 | Service | Port | Responsibility |
-
 |---|---:|---|
-
 | Discovery Server | 8761 | Service registration and discovery |
-
-| API Gateway | 8080 | Request routing and security |
-
+| API Gateway | 8080 | Centralized routing and security |
 | Auth Service | 8081 | Authentication and JWT |
-
 | User Service | 8082 | User profiles and addresses |
-
 | Farmer Service | 8083 | Farmer profiles and verification |
-
 | Product Service | 8084 | Products and categories |
-
 | Inventory Service | 8085 | Stock management |
-
 | Order Service | 8086 | Cart and order processing |
-
-| Payment Service | 8087 | Simulated payment processing |
-
+| Payment Service | 8087 | Simulated payments |
 | Notification Service | 8088 | Application notifications |
 
+---
 
+## 03. Technology Stack
 
-\## Getting Started
-
-
-
-The application requires Java 21, Maven, Node.js, npm, MySQL and Kafka.
-
-
-
-Detailed installation, database configuration and application startup instructions are available below.
-
-
-
-\- \[Software Requirements](Capstone\_Project/requirements.txt)
-
-\- \[Installation and Setup Guide](Capstone\_Project/Documentation/Setup\_Guide.md)
-
-\- \[Capstone README](Capstone\_Project/README.md)
-
-
-
-\### Application URLs
-
-
-
-| Application | URL |
-
+| Layer | Technologies |
 |---|---|
+| Frontend | Angular, Angular Material, TypeScript, SCSS |
+| Backend | Java 21, Spring Boot, REST APIs |
+| Database | MySQL, Spring Data JPA, Hibernate |
+| Security | Spring Security, JWT, Role-Based Access Control |
+| Service Discovery | Netflix Eureka |
+| API Gateway | Spring Cloud Gateway |
+| Messaging | Apache Kafka |
+| Fault Tolerance | Resilience4j |
+| API Documentation | Swagger, OpenAPI, Postman |
+| Testing | JUnit, Mockito |
+| Build Tools | Maven, npm |
+| Development Tools | STS, Visual Studio Code |
+| Version Control | Git, GitHub |
 
+---
+
+## 04. Installation and Execution
+
+### Prerequisites
+
+- Java JDK 21
+- Apache Maven
+- Node.js and npm
+- MySQL Server 8.0
+- Apache Kafka
+- Docker Desktop for local Kafka execution
+
+### Project Setup
+
+1. Clone or download this repository.
+2. Configure the MySQL database using the provided SQL scripts.
+3. Create the backend `.env` file using `.env.example`.
+4. Start MySQL and Kafka.
+5. Build and start the Spring Boot microservices.
+6. Install the frontend dependencies and start Angular.
+
+Refer to the detailed setup instructions for database configuration, environment variables and service startup order.
+
+- [Software Requirements](Capstone_Project/requirements.txt)
+- [Installation and Setup Guide](Capstone_Project/Documentation/Setup_Guide.md)
+- [Capstone README](Capstone_Project/README.md)
+
+### Application Access
+
+| Application | Local URL |
+|---|---|
 | Angular Frontend | http://localhost:4200 |
-
 | API Gateway | http://localhost:8080 |
-
 | Eureka Dashboard | http://localhost:8761 |
 
+---
 
+## 05. Project Deliverables
 
-\## Project Documentation
+| Deliverable | Description | Access |
+|---|---|---|
+| Backend | Spring Boot microservices | [View Source](Capstone_Project/Backend) |
+| Frontend | Angular application | [View Source](Capstone_Project/Frontend) |
+| Architecture | System design and communication | [View Document](Capstone_Project/Documentation/Architecture.md) |
+| Database Design | Database schemas and relationships | [View Document](Capstone_Project/Documentation/Database_Design.md) |
+| Setup Guide | Installation and execution | [View Guide](Capstone_Project/Documentation/Setup_Guide.md) |
+| Testing Report | Application testing documentation | [View Report](Capstone_Project/Documentation/Testing_Report.md) |
+| API Collection | Postman REST API collection | [View Collection](Capstone_Project/Documentation/AgriConnect.postman_collection.json) |
+| Requirements | Required software and tools | [View Requirements](Capstone_Project/requirements.txt) |
 
+### Project Demonstration
 
+The demonstration covers the customer, farmer and administrator modules, including product management, inventory, checkout, simulated payments, order tracking and sales dashboards.
 
-| Document | Description |
+**Demonstration video:** To be added after recording.
 
-|---|---|
+---
 
-| \[Architecture](Capstone\_Project/Documentation/Architecture.md) | System design and service communication |
+## 06. Lab Practice Exercises
 
-| \[Database Design](Capstone\_Project/Documentation/Database\_Design.md) | Database schemas and relationships |
+The hands-on exercises cover backend development, frontend development and full-stack application integration.
 
-| \[Setup Guide](Capstone\_Project/Documentation/Setup\_Guide.md) | Installation and execution |
+| Module | Exercise Range | Total | Source Code |
+|---|:---:|:---:|---|
+| Backend Development | 01–13 | 13 | [Explore Backend](Lab_Practice_Exercises/01_Backend) |
+| React Development | 14–22 | 9 | [Explore React](Lab_Practice_Exercises/02_React) |
+| Angular Development | 23–32 | 10 | [Explore Angular](Lab_Practice_Exercises/03_Angular) |
+| **Total** | **01–32** | **32** | |
 
-| \[Testing Report](Capstone\_Project/Documentation/Testing\_Report.md) | Project testing documentation |
+### Backend Development
 
-| \[Postman Collection](Capstone\_Project/Documentation/AgriConnect.postman\_collection.json) | REST API testing |
+Spring Boot, REST APIs, JPA, Hibernate, exception handling, microservices, API Gateway, service discovery, security, testing and backend integration.
 
+### React Development
 
+Components, state management, forms, routing, API communication and frontend-backend integration.
 
-\## Lab Practice Exercises
+### Angular Development
 
+Components, services, directives, routing, forms, HTTP communication and Angular Material.
 
+---
 
-The repository includes 32 hands-on exercises covering backend development, React and Angular.
-
-
-
-| Category | Exercise Range | Total |
-
-|---|---|---:|
-
-| Backend Development | 01–13 | 13 |
-
-| React Development | 14–22 | 9 |
-
-| Angular Development | 23–32 | 10 |
-
-| \*\*Total\*\* | \*\*01–32\*\* | \*\*32\*\* |
-
-
-
-\## Developer Details
-
-
+## 07. Developer Information
 
 | | |
-
 |---|---|
+| **Name** | Bonishira Akshaya |
+| **Roll Number** | 2300031341 |
+| **University** | KL University |
+| **Program** | B.Tech - Computer Science and Engineering |
+| **Training** | Wipro TalentNext Phase 2 |
+| **Capstone** | AgriConnect |
 
-| Name | Bonishira Akshaya |
+---
 
-| Roll Number | 2300031341 |
+<p align="center">
+  <b>AgriConnect — From Farm to Marketplace</b>
+</p>
 
-| University | KL University |
-
-| Degree | B.Tech - Computer Science and Engineering |
-
-| Training | Wipro TalentNext Phase 2 |
-
-| Project | AgriConnect |
-
-
-
-\## Project Demonstration
-
-
-
-The demonstration covers customer registration, product browsing,
-
-farmer product management, inventory, checkout, simulated payments,
-
-order tracking and sales dashboard.
-
-
-
-The demonstration video will be added here once recording is complete.
-
-
-
-\---
-
-
-
-<div align="center">
-
-
-
-\*\*AgriConnect — From Farm to Marketplace\*\*
-
-
-
-Wipro TalentNext Full Stack Development
-
-
-
-</div>
-
-
-
+<p align="center">
+  Wipro TalentNext · Java Full Stack Development
+</p>
