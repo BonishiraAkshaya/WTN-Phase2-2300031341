@@ -17,10 +17,16 @@ Each business microservice owns a dedicated MySQL schema managed via `Backend/in
 ---
 
 ## 2. Key Integrity & Concurrency Controls
-- **Monetary Precision**: Prices, subtotals, fees, and totals use `DECIMAL(12,2)` / Java `BigDecimal`.
-- **Preventing Overselling**: `inventory_items` uses optimistic locking (`version`) with atomic `available_qty` / `reserved_qty` reservation and release records.
-- **Idempotency**:
-  - `orders` enforces idempotency keys on order placement (`X-Idempotency-Key`) to prevent duplicate orders.
-  - `payments` prevents duplicate payment initiation on already-paid orders.
-  - `inventory-service`, `payment-service`, and `notification-service` track processed Kafka event IDs (`processed_events`) to ignore duplicate deliveries.
-- **Product Catalogue State**: `agri_products.categories` holds 6 active categories (`Vegetables`, `Grains & Millets`, `Pulses & Legumes`, `Spices & Herbs`, `Seasonal Fruits`, `Oilseeds & Natural Inputs`), and `agri_products.products` holds 36 active marketplace listings paired with `agri_inventory.inventory_items`.
+
+- **Monetary Precision:** Prices, subtotals, fees and totals use DECIMAL(12,2) and Java BigDecimal.
+
+- **Inventory Management:** Transactional stock reservation, commit and release operations help prevent overselling and maintain accurate stock availability.
+
+- **Idempotency:**
+  - Order placement uses idempotency keys to prevent duplicate orders.
+  - Payment validation helps prevent duplicate payments.
+  - Inventory, payment and notification services track processed Kafka events to handle duplicate deliveries.
+
+- **Product Catalogue:** The demo data includes 6 agricultural categories and 36 initial product listings with corresponding inventory records.
+
+- **Data Isolation:** Each business microservice manages its own database schema, reducing dependencies between services.
