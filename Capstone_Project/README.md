@@ -1,59 +1,82 @@
-# AgriConnect — Agriculture Marketplace Platform
+# AgriConnect — Quick Start
 
-**Wipro TalentNext Phase 2 Individual Capstone**  
-**Student:** Bonishira Akshaya (`2300031341`)
-
-AgriConnect is a full-stack agricultural marketplace connecting Indian farmers directly with customers, retailers, and wholesalers. Farmers manage farm profiles, product listings, inventory, and orders, while customers browse produce, manage carts, complete simulated online payments, and track deliveries.
-
----
-
-## Technology Stack
-
-| Layer | Technology | Version |
-| --- | --- | --- |
-| **Java / Build** | JDK LTS / Apache Maven | `21.0.8` / `3.9.11` |
-| **Backend Microservices** | Spring Boot / Spring Cloud | `3.5.16` / `2025.0.3` |
-| **Service Discovery & Gateway** | Netflix Eureka / Spring Cloud Gateway | `4.3.x` |
-| **Resilience & API Docs** | Resilience4J / springdoc-openapi | `2.8.17` |
-| **JWT Security** | JJWT + Spring Security | `0.12.6` |
-| **Frontend** | Angular / Angular Material / Chart.js | `22.3.4` / `22.3.5` |
-| **Database** | MySQL Community Server (8 service schemas) | `8.0.41` |
-| **Messaging** | Apache Kafka (KRaft, Docker) | `4.0.0` |
-
----
+This guide provides the steps required to configure and run the AgriConnect application locally.
 
 ## Project Structure
 
 ```text
-Capstone-Project/
+Capstone_Project/
 ├── Backend/
-│   ├── contracts/                  # Shared DTOs, security constants, Kafka events, ApiErrorResponse
-│   ├── infra/mysql/
-│   │   └── init-databases.sql      # Creates 8 service-owned schemas + least-privilege user
-│   ├── scripts/
-│   │   ├── start-all.ps1           # Starts all 10 Java microservices and Angular dev server
-│   │   └── stop-all.ps1            # Stops running processes from Backend/logs/all.pids
-│   ├── services/                   # 10 Spring Boot services (Discovery, Gateway, Auth, User, Farmer, Product, Inventory, Order, Payment, Notification)
-│   ├── docker-compose.yml          # Single-node Kafka KRaft container
-│   ├── pom.xml                     # Root Maven aggregator & dependency management
-│   └── .env.example                # Environment variable template (never commit .env)
-├── Frontend/                       # Angular + Angular Material + custom SCSS storefront & consoles
-├── docs/
-│   ├── Architecture.md
-│   ├── Database_Design.md
-│   ├── Setup_Guide.md
-│   ├── Testing_Report.md
-│   └── AgriConnect.postman_collection.json
-└── .gitignore
+├── Frontend/
+├── Documentation/
+├── requirements.txt
+├── .gitignore
+└── README.md
 ```
 
----
+## 1. Prerequisites
 
-## Quick Start
+Install the required software listed in [Software Requirements](requirements.txt).
 
-1. **Environment File**: Copy `Backend/.env.example` to `Backend/.env` and configure local MySQL, JWT, internal token, and admin seed values.
-2. **MySQL Schemas**: Run `Backend/infra/mysql/init-databases.sql` (after replacing the placeholder password locally) against local MySQL `8.0.41`.
-3. **Apache Kafka**: Start Kafka from `Backend/` via `docker compose up -d`.
-4. **Launch Stack**: Run `Backend/scripts/start-all.ps1` and open `http://localhost:4200`.
+## 2. Database Configuration
 
-For detailed setup, architecture, schema design, and testing records, see `docs/`.
+- Start MySQL Server.
+- Open `Backend/infra/mysql/init-databases.sql`.
+- Configure the database user password and execute the SQL script.
+- Copy `Backend/.env.example` to `Backend/.env`.
+- Configure the database credentials, JWT secret, internal service token and admin credentials.
+
+## 3. Start Apache Kafka
+
+Open PowerShell from the `Capstone_Project` directory:
+
+```powershell
+cd Backend
+docker compose up -d
+```
+
+Ensure Docker Desktop is running before executing the command.
+
+## 4. Run the Application
+
+Return to the `Capstone_Project` directory:
+
+```powershell
+cd ..
+```
+
+Install the frontend dependencies:
+
+```powershell
+cd Frontend
+npm ci
+cd ..
+```
+
+Start the application:
+
+```powershell
+.\Backend\scripts\start-all.ps1
+```
+
+Wait until the backend services and Angular frontend have started.
+
+## 5. Application Access
+
+| Application | URL |
+|---|---|
+| AgriConnect | http://localhost:4200 |
+| API Gateway | http://localhost:8080 |
+| Eureka Dashboard | http://localhost:8761 |
+
+## 6. Stop the Application
+
+```powershell
+.\Backend\scripts\stop-all.ps1
+```
+
+## Detailed Setup
+
+For complete installation instructions, database configuration and troubleshooting, refer to the [Setup Guide](Documentation/Setup_Guide.md).
+
+For the project overview and other documentation, return to the [Main Repository](../README.md).
