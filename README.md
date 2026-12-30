@@ -178,7 +178,7 @@ flowchart LR
 Explore the AgriConnect application interface, customer marketplace, farmer operations and application navigation.
 
 <p align="center">
-  <a href="https://drive.google.com/file/d/1NsPOsz6FQMQnDXKPEHOdAxXDUj0hH5Lx/view?usp=sharing"><b>▶ Watch AgriConnect Demonstration Video</b></a>
+  <a href="https://drive.google.com/file/d/1lOu-R5ah5GBc18BKMK2YUATsvTMqFke7/view?usp=sharing"><b>▶ Watch AgriConnect Demonstration Video</b></a>
 </p>
 
 ### Application Preview
