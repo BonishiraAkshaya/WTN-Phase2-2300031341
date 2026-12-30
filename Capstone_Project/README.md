@@ -37,17 +37,20 @@ docker compose up -d
 
 Ensure Docker Desktop is running before executing the command.
 
-## 4. Run the Application
+## 4. Build and Run the Application
 
-Return to the `Capstone_Project` directory:
+From the Backend directory, build the Maven project:
+
+```powershell
+mvn clean package
+```
+
+Wait until Maven displays `BUILD SUCCESS`.
+
+Return to the Capstone_Project directory and install the frontend dependencies:
 
 ```powershell
 cd ..
-```
-
-Install the frontend dependencies:
-
-```powershell
 cd Frontend
 npm ci
 cd ..
@@ -59,7 +62,8 @@ Start the application:
 .\Backend\scripts\start-all.ps1
 ```
 
-Wait until the backend services and Angular frontend have started.
+Wait until all backend services and the Angular frontend have started.
+
 
 ## 5. Application Access
 
@@ -71,9 +75,20 @@ Wait until the backend services and Angular frontend have started.
 
 ## 6. Stop the Application
 
+Stop the frontend and backend services:
+
 ```powershell
 .\Backend\scripts\stop-all.ps1
 ```
+
+Stop the Kafka container:
+
+```powershell
+cd Backend
+docker compose stop
+cd ..
+```
+
 
 ## Detailed Setup
 
