@@ -1,0 +1,31 @@
+
+AgriConnect - Software Requirements
+
+Backend:
+- Java JDK 21
+- Apache Maven 3.9.11
+- Spring Boot 3.5.16
+
+Frontend:
+- Node.js 26.15.1
+- npm 11.21.3
+- Angular 22.3.4
+
+Database and Messaging:
+- MySQL Server 8.0
+- Apache Kafka 4.0.0
+- Docker Desktop (for Kafka)
+
+Development Tools:
+- Spring Tool Suite (STS)
+- Visual Studio Code
+- Postman (optional)
+
+Dependency Installation:
+- Backend: mvn clean install
+- Frontend: npm ci
+
+Configuration:
+- Create Backend/.env using Backend/.env.example.
+- Configure MySQL credentials and application secrets.
+- Follow Documentation/Setup_Guide.md for execution.
